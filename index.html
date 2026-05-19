@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>I Love You</title>
+
+  <!-- IMPORTANT FOR MOBILE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      text-align: center;
+      font-family: Arial;
+      color: white;
+      overflow: hidden;
+
+      /* BACKGROUND */
+      background-image: url("sayang.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      height: 100vh;
+
+      /* CENTER CONTENT PROPERLY */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* overlay */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .start-screen, .card {
+      z-index: 1;
+      width: 90%;
+      max-width: 500px;
+    }
+
+    .card {
+      display: none;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 45px;
+    }
+
+    p {
+      font-size: 20px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background: white;
+      color: black;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    .heart {
+      position: absolute;
+      animation: float 5s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% {transform: translateY(100vh); opacity: 0;}
+      50% {opacity: 1;}
+      100% {transform: translateY(-10vh); opacity: 0;}
+    }
+
+    /* MOBILE ADJUSTMENT */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 28px;
+      }
+
+      p {
+        font-size: 16px;
+      }
+
+      button {
+        font-size: 16px;
+        padding: 12px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+<div class="start-screen">
+  <h2>For you 💌</h2>
+  <button onclick="start()">Open</button>
+</div>
+
+<!-- CARD -->
+<div class="card" id="card">
+  <h1>I Love You, Afrina Batrisya ❤️</h1>
+
+  <p>
+Afrina Batrisyia. My little princess, I love you so much. Baby mintak maaf selalu sakitkan hati sayang, buat sayang sedih. Trust me, baby sayang dia sangat-sangat. Tapi maaf selalu sangat buat sayang sakit hati. Terima kasih sayang sebab sudi stay dengan baby. Everything yang sayang buat untuk baby, sayang bagi kat baby semuanya baby appreciate. Baby sentiasa doa kita berdua dijodohkan. I will be your husband no matter what happenned, wait for me. Okay?
+  </p>
+</div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+  <source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function start() {
+    document.querySelector(".start-screen").style.display = "none";
+    document.getElementById("card").style.display = "block";
+
+    const music = document.getElementById("music");
+    music.play().catch(err => {
+      console.log("Audio blocked:", err);
+    });
+
+    // hearts
+    setInterval(() => {
+      let heart = document.createElement("div");
+      heart.innerHTML = "❤️";
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+    }, 400);
+  }
+</script>
+
+</body>
+</html>
